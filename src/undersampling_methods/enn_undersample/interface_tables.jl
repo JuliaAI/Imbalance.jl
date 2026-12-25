@@ -17,7 +17,7 @@ ENNUndersampler(
     y_ind::Integer;
     k::Integer = 5,
     keep_condition::AbstractString = "mode",
-    min_ratios::Union{Nothing, AbstractFloat, Dict{T, <:AbstractFloat}} = 1.0,
+    min_ratios::Union{Nothing, AbstractFloat, Dict{T, <:Real}} = 1.0,
     force_min_ratios::Bool = false,
     rng::Union{AbstractRNG, Integer} = default_rng(),
     try_preserve_type::Bool = true,

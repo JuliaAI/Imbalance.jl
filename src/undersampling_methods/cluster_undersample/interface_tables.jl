@@ -15,7 +15,7 @@ Instantiate a naive ClusterUndersampler table transform
 ClusterUndersampler(
     y_ind::Integer;
     mode::AbstractString = "nearest",
-    ratios::Union{Nothing, AbstractFloat, Dict{T, <:AbstractFloat}} = 1.0,
+    ratios::Union{Nothing, AbstractFloat, Dict{T, <:Real}} = 1.0,
     maxiter::Integer = 100,
     rng::Union{Integer, AbstractRNG} = default_rng(),
     try_preserve_type::Bool = true,

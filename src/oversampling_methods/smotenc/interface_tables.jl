@@ -19,7 +19,7 @@ Instantiate a SMOTENC table transform
 SMOTENC(
     y_ind::Integer;
     k::Integer = 5,
-    ratios::Union{Nothing,AbstractFloat,Dict{T,<:AbstractFloat}} = 1.0,
+    ratios::Union{Nothing,AbstractFloat,Dict{T,<:Real}} = 1.0,
     knn_tree::AbstractString = "Brute",
     rng::Union{Integer,AbstractRNG} = 123,
     try_preserve_type::Bool=true

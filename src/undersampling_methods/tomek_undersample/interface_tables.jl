@@ -13,7 +13,7 @@ Instantiate a TomekUndersampler table transform
 """
 TomekUndersampler(
     y_ind::Integer;
-    min_ratios::Union{Nothing, AbstractFloat, Dict{T, <:AbstractFloat}} = 1.0,
+    min_ratios::Union{Nothing, AbstractFloat, Dict{T, <:Real}} = 1.0,
     force_min_ratios::Bool = false,
     rng::Union{Integer, AbstractRNG} = 123,
     try_preserve_type::Bool = true,
