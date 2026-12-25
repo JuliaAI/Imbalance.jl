@@ -35,7 +35,7 @@ Initiate a BorderlineSMOTE1 model with the given hyper-parameters.
 function BorderlineSMOTE1(;
     m::Integer = 5,
     k::Integer = 5,
-    ratios::Union{Nothing,AbstractFloat,Dict{T,<:AbstractFloat}} = 1.0,
+    ratios::Union{Nothing,AbstractFloat,Dict{T,<:Real}} = 1.0,
     rng::Union{Integer,AbstractRNG} = default_rng(), try_preserve_type::Bool=true, verbosity::Integer=1
 ) where {T}
     model = BorderlineSMOTE1(m, k, ratios, rng, try_preserve_type, verbosity)

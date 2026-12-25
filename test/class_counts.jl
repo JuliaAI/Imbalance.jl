@@ -39,6 +39,9 @@ using Imbalance:
         expected_needed_counts = Dict(1 => 2, 2 => 2, 3 => 0, 4 => 1)
         counts = get_class_counts(y, ratios)
         @test counts == expected_needed_counts
+        # integers and floats can be mixed
+        ratios = Dict(1 => 2, 2 => 1.5, 3 => 1, 4 => 1)
+        @test get_class_counts(y, ratios) == expected_needed_counts
     end
 
     @testset "Specify ratios with a float" begin
@@ -52,6 +55,10 @@ using Imbalance:
     @testset "testing undersample dict ratio" begin
         y = [0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 2, 2, 3, 3, 3, 3]
         ratios = Dict(0=>2.0, 1=>0.5, 2=>1.0, 3=>1.0)
+        @test get_class_counts(y, ratios; reference="minority") ==
+            Dict(0=>4, 2=>2, 3=>2, 1=>1)
+        # integers and floats can be mixed
+        ratios = Dict(0=>2, 1=>0.5, 2=>1, 3=>1)
         @test get_class_counts(y, ratios; reference="minority") ==
             Dict(0=>4, 2=>2, 3=>2, 1=>1)
     end

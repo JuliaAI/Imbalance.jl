@@ -11,7 +11,7 @@ end;
 Initiate a random oversampling model with the given hyper-parameters.
 """
 function RandomOversampler(;
-    ratios::Union{Nothing,AbstractFloat,Dict{T,<:AbstractFloat}} = 1.0,
+    ratios::Union{Nothing,AbstractFloat,Dict{T,<:Real}} = 1.0,
     rng::Union{Integer,AbstractRNG} = default_rng(), try_preserve_type::Bool = true
 ) where {T}
     model = RandomOversampler(ratios, rng, try_preserve_type)

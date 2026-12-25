@@ -16,7 +16,7 @@ Instantiate a `RandomWalkOversampler` table transform
 """
 RandomWalkOversampler(
     y_ind::Integer;
-    ratios::Union{Nothing,AbstractFloat,Dict{T,<:AbstractFloat}} = 1.0,
+    ratios::Union{Nothing,AbstractFloat,Dict{T,<:Real}} = 1.0,
     rng::Union{Integer,AbstractRNG} = default_rng(),
     try_preserve_type::Bool=true
 ) where {T} = RandomWalkOversampler(y_ind, ratios, rng, try_preserve_type)

@@ -12,7 +12,7 @@ end;
 Initiate a tomek undersampling model with the given hyper-parameters.
 """
 function TomekUndersampler(;
-    min_ratios::Union{Nothing, AbstractFloat, Dict{T, <:AbstractFloat}} = 1.0,
+    min_ratios::Union{Nothing, AbstractFloat, Dict{T, <:Real}} = 1.0,
     force_min_ratios::Bool = false,
     rng::Union{Integer, AbstractRNG} = default_rng(),
     try_preserve_type::Bool = true,

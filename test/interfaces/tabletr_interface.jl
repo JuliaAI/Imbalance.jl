@@ -30,6 +30,16 @@ const undersampling_methods = [RandomUndersampler, ClusterUndersampler, TomekUnd
     end
 end
 
+@testset "integers and floats in the ratios of $(nameof(method))" for method in
+    [RandomOversampler; oversampling_methods; undersampling_methods]
+
+    ratios = Dict("negative" => 1, "positive" => 0.5)
+    name = method in (TomekUndersampler, ENNUndersampler) ? :min_ratios : :ratios
+    mlj_method = getproperty(Imbalance.MLJ, nameof(method))
+    @test getproperty(method(1; name => ratios), name) == ratios
+    @test getproperty(mlj_method(; name => ratios), name) == ratios
+end
+
 function test_tabletr(oversample_fun, oversample_t, Xy, y_ind)
     Xyover1 = oversample_fun(Xy, y_ind; rng = 42)
 
