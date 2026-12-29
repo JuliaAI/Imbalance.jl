@@ -120,6 +120,35 @@ end
         borderline_smote1(X, y; k = 5, m=6, ratios = Dict(0 => 1.2, 1 => 1.2, 2 => 1.2), rng = 42)
 end
 
+@testset "BorderlineSMOTE2 MLJ" begin
+    failures, summary = MLJTestInterface.test(
+        [Imbalance.MLJ.BorderlineSMOTE2],
+        MLJTestInterface.make_multiclass()...;
+        verbosity = 1,
+        throw = true,
+        mod = @__MODULE__
+    )
+    @test isempty(failures)
+    num_rows = 500
+    num_cont_feats = 4
+    class_probs = [0.25, 0.5, 0.25]
+    stds = [3.0 3.0 3.0]
+    # table
+    X, y = generate_imbalanced_data(num_rows, num_cont_feats; min_sep=0.0, stds, class_probs, rng=42)
+
+    X = DataFrame(X)
+    model =
+        Imbalance.MLJ.BorderlineSMOTE2(k = 5, m=6, ratios = Dict(0 => 1.2, 1 => 1.2, 2 => 1.2), rng = 42)
+    mach = machine(model)
+    @test transform(mach, X, y) ==
+    borderline_smote2(X, y; k = 5, m=6, ratios = Dict(0 => 1.2, 1 => 1.2, 2 => 1.2), rng = 42)
+
+    # matrix
+    X, y = generate_imbalanced_data(num_rows, num_cont_feats; min_sep=0.0, stds, class_probs, type="Matrix", rng=42)
+    @test transform(mach, X, y) ==
+        borderline_smote2(X, y; k = 5, m=6, ratios = Dict(0 => 1.2, 1 => 1.2, 2 => 1.2), rng = 42)
+end
+
 @testset "SMOTENC MLJ" begin
     failures, summary = MLJTestInterface.test(
         [Imbalance.MLJ.SMOTENC],

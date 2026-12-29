@@ -35,11 +35,12 @@ include("oversampling_methods/random_oversample/random_oversample.jl")
 include("oversampling_methods/rose/rose.jl")
 include("oversampling_methods/smote/smote.jl")
 include("oversampling_methods/borderline_smote1/borderline_smote1.jl")
+include("oversampling_methods/borderline_smote2/borderline_smote2.jl")
 include("oversampling_methods/smoten/smoten.jl")
 include("oversampling_methods/smotenc/smotenc.jl")
 include("oversampling_methods/random_walk/random_walk.jl")
 export random_oversample, rose, smote, smoten, smotenc, random_walk_oversample,
-    borderline_smote1
+    borderline_smote1, borderline_smote2
 
 include("undersampling_methods/random_undersample/random_undersample.jl")
 include("undersampling_methods/cluster_undersample/cluster_undersample.jl")
@@ -56,6 +57,7 @@ using ..Imbalance:
     rose,
     smote,
     borderline_smote1,
+    borderline_smote2,
     smoten,
     smotenc,
     random_walk_oversample,
@@ -68,6 +70,7 @@ include("oversampling_methods/random_oversample/interface_mlj.jl")
 include("oversampling_methods/rose/interface_mlj.jl")
 include("oversampling_methods/smote/interface_mlj.jl")
 include("oversampling_methods/borderline_smote1/interface_mlj.jl")
+include("oversampling_methods/borderline_smote2/interface_mlj.jl")
 include("oversampling_methods/smotenc/interface_mlj.jl")
 include("oversampling_methods/smoten/interface_mlj.jl")
 include("oversampling_methods/random_walk/interface_mlj.jl")
@@ -79,6 +82,7 @@ export RandomOversampler,
     ROSE,
     SMOTE,
     BorderlineSMOTE1,
+    BorderlineSMOTE2,
     SMOTEN,
     SMOTENC,
     RandomWalkOversampler,
@@ -96,6 +100,7 @@ using ..Imbalance:
     rose,
     smote,
     borderline_smote1,
+    borderline_smote2,
     smoten,
     smotenc,
     random_walk_oversample,
@@ -110,6 +115,7 @@ include("oversampling_methods/random_oversample/interface_tables.jl")
 include("oversampling_methods/rose/interface_tables.jl")
 include("oversampling_methods/smote/interface_tables.jl")
 include("oversampling_methods/borderline_smote1/interface_tables.jl")
+include("oversampling_methods/borderline_smote2/interface_tables.jl")
 include("oversampling_methods/smotenc/interface_tables.jl")
 include("oversampling_methods/smoten/interface_tables.jl")
 include("oversampling_methods/random_walk/interface_tables.jl")
@@ -121,6 +127,7 @@ export RandomOversampler,
     ROSE,
     SMOTE,
     BorderlineSMOTE1,
+    BorderlineSMOTE2,
     SMOTEN,
     SMOTENC,
     RandomWalkOversampler,

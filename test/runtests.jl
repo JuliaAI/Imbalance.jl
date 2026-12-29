@@ -88,6 +88,10 @@ end
 	include("oversampling/borderline_smote1.jl")
 end
 
+@testset "BorderlineSMOTE2" begin
+	include("oversampling/borderline_smote2.jl")
+end
+
 
 @testset "SMOTEN" begin
 	include("oversampling/smoten.jl")

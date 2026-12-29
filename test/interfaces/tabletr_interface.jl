@@ -6,6 +6,7 @@ using Test
 RandomOversampler = Imbalance.TableTransforms.RandomOversampler
 SMOTE = Imbalance.TableTransforms.SMOTE
 BorderlineSMOTE1 = Imbalance.TableTransforms.BorderlineSMOTE1
+BorderlineSMOTE2 = Imbalance.TableTransforms.BorderlineSMOTE2
 ROSE = Imbalance.TableTransforms.ROSE
 SMOTEN = Imbalance.TableTransforms.SMOTEN
 SMOTENC = Imbalance.TableTransforms.SMOTENC
@@ -15,7 +16,7 @@ ClusterUndersampler = Imbalance.TableTransforms.ClusterUndersampler
 TomekUndersampler = Imbalance.TableTransforms.TomekUndersampler
 ENNUndersampler = Imbalance.TableTransforms.ENNUndersampler
 
-const oversampling_methods = [SMOTE, ROSE, SMOTEN, SMOTENC, RandomWalkOversampler, BorderlineSMOTE1]
+const oversampling_methods = [SMOTE, ROSE, SMOTEN, SMOTENC, RandomWalkOversampler, BorderlineSMOTE1, BorderlineSMOTE2]
 const undersampling_methods = [RandomUndersampler, ClusterUndersampler, TomekUndersampler, ENNUndersampler]
 # Test isrevertible and isinvertible functions
 @testset "isrevertible" begin
@@ -53,6 +54,7 @@ end
     y_ind = 5
     smote_t = SMOTE(y_ind; k = 5, rng = 42)
     borderline_smote_t = BorderlineSMOTE1(y_ind; k = 5, m = 5, rng = 42)
+    borderline_smote2_t = BorderlineSMOTE2(y_ind; k = 5, m = 5, rng = 42)
     rose_t = ROSE(y_ind; s = 1.0, rng = 42)
     random_oversample_t = RandomOversampler(y_ind; rng = 42)
     random_undersample_t = RandomUndersampler(y_ind; rng = 42)
@@ -64,6 +66,7 @@ end
         rose,
         smote,
         borderline_smote1,
+        borderline_smote2,
         random_undersample,
         cluster_undersample,
         enn_undersample,
@@ -74,6 +77,7 @@ end
         rose_t,
         smote_t,
         borderline_smote_t,
+        borderline_smote2_t,
         random_undersample_t,
         cluster_undersample_t,
         enn_undersample_t,
