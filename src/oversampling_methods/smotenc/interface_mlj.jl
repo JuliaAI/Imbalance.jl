@@ -26,7 +26,7 @@ Initiate a SMOTENC model with the given hyper-parameters.
 """
 function SMOTENC(;
     k::Integer = 5,
-    ratios::Union{Nothing,AbstractFloat,Dict{T,<:AbstractFloat}} =1.0,
+    ratios::Union{Nothing,AbstractFloat,Dict{T,<:Real}} =1.0,
     knn_tree::AbstractString = "Brute",
     rng::Union{Integer,AbstractRNG} = default_rng(),
     try_preserve_type::Bool=true
@@ -124,6 +124,7 @@ $((COMMON_DOCS["RNG"]))
 - `X`: A table with element [scitypes](https://juliaai.github.io/ScientificTypes.jl/) that subtype `Union{Finite, Infinite}`. 
      Elements in nominal columns should subtype `Finite` (i.e., have [scitype](https://juliaai.github.io/ScientificTypes.jl/) `OrderedFactor` or `Multiclass`) and
      elements in continuous columns should subtype `Infinite` (i.e., have [scitype](https://juliaai.github.io/ScientificTypes.jl/) `Count` or `Continuous`).
+     At least one continuous (`Infinite`) feature is required.
 
 - `y`: An abstract vector of labels (e.g., strings) that correspond to the observations in `X`
 

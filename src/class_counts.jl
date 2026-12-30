@@ -71,7 +71,7 @@ count is `N` then the class should have `aN` samples so it computes the number o
 samples.
 """
 function calculate_extra_counts(
-    ratio::AbstractFloat,
+    ratio::Real,
     majority_count::Integer,
     label_count::Integer,
     label)
@@ -93,7 +93,7 @@ ratio, its count and minority count.  It assumes that if ratio is `a` and the mi
 count is `N` then the class should have `aN` samples.
 """
 function calculate_undersampled_counts(
-    ratio::AbstractFloat,
+    ratio::Real,
     minority_count::Integer,
     label_count::Integer,
     label)
