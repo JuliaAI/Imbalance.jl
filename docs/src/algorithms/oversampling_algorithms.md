@@ -9,6 +9,7 @@ The following table portrays the supported oversampling algorithms, whether the 
 | [ROSE](@ref) | Generate synthetic data | Continuous |
 | [SMOTE](@ref) | Generate synthetic data | Continuous |
 | [Borderline SMOTE1](@ref) | Generate synthetic data | Continuous |
+| [Borderline SMOTE2](@ref) | Generate synthetic data | Continuous |
 | [SMOTE-N](@ref) | Generate synthetic data | Nominal |
 | [SMOTE-NC](@ref) | Generate synthetic data | Continuous and nominal |
 
@@ -41,6 +42,12 @@ smote
 
 ```@docs
 borderline_smote1
+```
+
+## Borderline SMOTE2
+
+```@docs
+borderline_smote2
 ```
 
 ## SMOTE-N
