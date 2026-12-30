@@ -12,7 +12,7 @@ Instantiate a naive RandomOversampler table transform
 """
 RandomOversampler(
     y_ind::Integer;
-    ratios::Union{Nothing,AbstractFloat,Dict{T,<:AbstractFloat}} = 1.0,
+    ratios::Union{Nothing,AbstractFloat,Dict{T,<:Real}} = 1.0,
     rng::Union{Integer,AbstractRNG} = 123,
     try_preserve_type::Bool = true,
 ) where {T} = RandomOversampler(y_ind, ratios, rng, try_preserve_type)

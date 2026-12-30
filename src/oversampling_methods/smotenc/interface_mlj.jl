@@ -26,7 +26,7 @@ Initiate a SMOTENC model with the given hyper-parameters.
 """
 function SMOTENC(;
     k::Integer = 5,
-    ratios::Union{Nothing,AbstractFloat,Dict{T,<:AbstractFloat}} =1.0,
+    ratios::Union{Nothing,AbstractFloat,Dict{T,<:Real}} =1.0,
     knn_tree::AbstractString = "Brute",
     rng::Union{Integer,AbstractRNG} = default_rng(),
     try_preserve_type::Bool=true
