@@ -108,6 +108,10 @@ end
 	include("undersampling/enn_undersample.jl")
 end
 
+@testset "Repeated ENN Undersampler" begin
+	include("undersampling/repeated_enn_undersample.jl")
+end
+
 @testset "Tomek Undersampler" begin
 	include("undersampling/tomek_undersample.jl")
 end

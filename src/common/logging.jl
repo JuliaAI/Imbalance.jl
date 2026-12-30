@@ -60,3 +60,7 @@ const ERR_INVALID_MODE = "Error: mode must be either \"center\" or \"nearest\" "
 ### ENN Undersampling
 const ERR_KEEP_CONDS = "Error: keep_condition must be one of: \"exists\", \"mode\", \"only mode\", \"all\""
 
+### Repeated ENN Undersampling
+const ERR_NONPOS_MAX_ITER(max_iter) =
+    "Error: Maximum number of iterations `max_iter` must be greater than 0 but got $max_iter."
+

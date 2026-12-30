@@ -14,9 +14,10 @@ RandomUndersampler = Imbalance.TableTransforms.RandomUndersampler
 ClusterUndersampler = Imbalance.TableTransforms.ClusterUndersampler
 TomekUndersampler = Imbalance.TableTransforms.TomekUndersampler
 ENNUndersampler = Imbalance.TableTransforms.ENNUndersampler
+RepeatedENNUndersampler = Imbalance.TableTransforms.RepeatedENNUndersampler
 
 const oversampling_methods = [SMOTE, ROSE, SMOTEN, SMOTENC, RandomWalkOversampler, BorderlineSMOTE1]
-const undersampling_methods = [RandomUndersampler, ClusterUndersampler, TomekUndersampler, ENNUndersampler]
+const undersampling_methods = [RandomUndersampler, ClusterUndersampler, TomekUndersampler, ENNUndersampler, RepeatedENNUndersampler]
 # Test isrevertible and isinvertible functions
 @testset "isrevertible" begin
     for method in oversampling_methods
@@ -58,6 +59,7 @@ end
     random_undersample_t = RandomUndersampler(y_ind; rng = 42)
     cluster_undersample_t = ClusterUndersampler(y_ind; rng = 42)
     enn_undersample_t = ENNUndersampler(y_ind; rng = 42)
+    repeated_enn_undersample_t = RepeatedENNUndersampler(y_ind; rng = 42)
     tomek_undersample_t = TomekUndersampler(y_ind; rng = 42)
     oversample_funs = [
         random_oversample,
@@ -67,6 +69,7 @@ end
         random_undersample,
         cluster_undersample,
         enn_undersample,
+        repeated_enn_undersample,
         tomek_undersample,
     ]
     oversample_ts = [
@@ -77,6 +80,7 @@ end
         random_undersample_t,
         cluster_undersample_t,
         enn_undersample_t,
+        repeated_enn_undersample_t,
         tomek_undersample_t,
     ]
     tables = ["RowTable", "ColTable", "MatrixTable", "DictRowTable", "DictColTable"]

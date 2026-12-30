@@ -44,8 +44,10 @@ export random_oversample, rose, smote, smoten, smotenc, random_walk_oversample,
 include("undersampling_methods/random_undersample/random_undersample.jl")
 include("undersampling_methods/cluster_undersample/cluster_undersample.jl")
 include("undersampling_methods/enn_undersample/enn_undersample.jl")
+include("undersampling_methods/repeated_enn_undersample/repeated_enn_undersample.jl")
 include("undersampling_methods/tomek_undersample/tomek_undersample.jl")
-export random_undersample, cluster_undersample, enn_undersample, tomek_undersample
+export random_undersample, cluster_undersample, enn_undersample, repeated_enn_undersample,
+    tomek_undersample
 
 module MLJ
 using Random: AbstractRNG, default_rng
@@ -63,6 +65,7 @@ using ..Imbalance:
     cluster_undersample,
     COMMON_DOCS,
     enn_undersample,
+    repeated_enn_undersample,
     tomek_undersample
 include("oversampling_methods/random_oversample/interface_mlj.jl")
 include("oversampling_methods/rose/interface_mlj.jl")
@@ -75,6 +78,7 @@ include("undersampling_methods/random_undersample/interface_mlj.jl")
 include("undersampling_methods/cluster_undersample/interface_mlj.jl")
 include("undersampling_methods/tomek_undersample/interface_mlj.jl")
 include("undersampling_methods/enn_undersample/interface_mlj.jl")
+include("undersampling_methods/repeated_enn_undersample/interface_mlj.jl")
 export RandomOversampler,
     ROSE,
     SMOTE,
@@ -85,7 +89,8 @@ export RandomOversampler,
     RandomUndersampler,
     ClusterUndersampler,
     TomekUndersampler,
-    ENNUndersampler
+    ENNUndersampler,
+    RepeatedENNUndersampler
 end
 
 module TableTransforms
@@ -105,6 +110,7 @@ using ..Imbalance:
     rowcount,
     revert_oversampling,
     enn_undersample,
+    repeated_enn_undersample,
     tomek_undersample
 include("oversampling_methods/random_oversample/interface_tables.jl")
 include("oversampling_methods/rose/interface_tables.jl")
@@ -116,6 +122,7 @@ include("oversampling_methods/random_walk/interface_tables.jl")
 include("undersampling_methods/random_undersample/interface_tables.jl")
 include("undersampling_methods/cluster_undersample/interface_tables.jl")
 include("undersampling_methods/enn_undersample/interface_tables.jl")
+include("undersampling_methods/repeated_enn_undersample/interface_tables.jl")
 include("undersampling_methods/tomek_undersample/interface_tables.jl")
 export RandomOversampler,
     ROSE,
@@ -127,7 +134,8 @@ export RandomOversampler,
     RandomUndersampler,
     ClusterUndersampler,
     TomekUndersampler,
-    ENNUndersampler
+    ENNUndersampler,
+    RepeatedENNUndersampler
 end
 
 end

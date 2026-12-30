@@ -33,6 +33,7 @@ The package implements the following resampling algorithms
 - Random Undersampling
 - Cluster Undersampling
 - EditedNearestNeighbors Undersampling
+- Repeated EditedNearestNeighbors Undersampling
 - Tomek Links Undersampling
 - Balanced Bagging Classifier (@MLJBalancing.jl)
 

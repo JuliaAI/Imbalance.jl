@@ -279,6 +279,45 @@ end
           enn_undersample(X, y; min_ratios = Dict(0 => 0.8, 1 => 0.8, 2 => 0.8), rng = 42)
 end
 
+@testset "Repeated ENN Undersampler MLJ" begin
+    failures, summary = MLJTestInterface.test(
+        [Imbalance.MLJ.RepeatedENNUndersampler],
+        MLJTestInterface.make_multiclass()...;
+        verbosity = 1,
+        throw = true,
+        mod = @__MODULE__
+    )
+    @test isempty(failures)
+    num_rows = 100
+    num_cont_feats = 5
+    class_probs = [0.5, 0.2, 0.3]
+    X, y = generate_imbalanced_data(num_rows, num_cont_feats; class_probs)
+    X = DataFrame(X)
+    model = Imbalance.MLJ.RepeatedENNUndersampler(
+        max_iter = 10,
+        min_ratios = Dict(0 => 0.8, 1 => 0.8, 2 => 0.8),
+        rng = 42,
+    )
+    mach = machine(model)
+    @test transform(mach, X, y) == repeated_enn_undersample(
+        X,
+        y;
+        max_iter = 10,
+        min_ratios = Dict(0 => 0.8, 1 => 0.8, 2 => 0.8),
+        rng = 42,
+    )
+
+    # matrix
+    X, y = generate_imbalanced_data(num_rows, num_cont_feats; class_probs, type = "Matrix")
+    @test transform(mach, X, y) == repeated_enn_undersample(
+        X,
+        y;
+        max_iter = 10,
+        min_ratios = Dict(0 => 0.8, 1 => 0.8, 2 => 0.8),
+        rng = 42,
+    )
+end
+
 @testset "Tomek Undersampler MLJ" begin
     failures, summary = MLJTestInterface.test(
         [Imbalance.MLJ.TomekUndersampler],
