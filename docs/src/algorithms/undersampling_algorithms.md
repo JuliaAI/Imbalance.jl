@@ -7,6 +7,7 @@ The following table portrays the supported undersampling algorithms, whether the
 | [Random Undersampler](@ref) | Delete existing data as needed | Continuous and/or nominal  |
 | [Cluster Undersampler](@ref) | Generate new data or delete existing data | Continuous |
 | [Edited Nearest Neighbors Undersampler](@ref) | Delete existing data meeting certain conditions (cleaning) | Continuous |
+| [Repeated Edited Nearest Neighbors Undersampler](@ref) | Delete existing data meeting certain conditions (cleaning) | Continuous |
 | [Tomek Links Undersampler](@ref) | Delete existing data meeting certain conditions (cleaning) | Continuous |
 
 
@@ -28,6 +29,12 @@ cluster_undersample
     
 ```@docs
 enn_undersample
+```
+
+## Repeated Edited Nearest Neighbors Undersampler
+
+```@docs
+repeated_enn_undersample
 ```
 
 ## Tomek Links Undersampler
